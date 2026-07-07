@@ -50,6 +50,7 @@ com\habitproof\checkin\dto\CheckInResponse.class
 com\habitproof\auth\JwtAuthFilter.class
 com\habitproof\face\dto\ZepIrisSearchResponse.class
 com\habitproof\common\BaseEntity.class
+com\habitproof\common\OpenApiConfig.class
 com\habitproof\dashboard\DashboardController.class
 com\habitproof\face\dto\ZepIrisSearchResponse$ZepIrisSearchResponseBuilder.class
 com\habitproof\habit\dto\CreateHabitRequest.class

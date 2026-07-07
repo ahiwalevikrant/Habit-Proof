@@ -19,6 +19,7 @@ F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproo
 F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\common\CurrentUserProvider.java
 F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\common\ErrorCode.java
 F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\common\GlobalExceptionHandler.java
+F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\common\OpenApiConfig.java
 F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\dashboard\DashboardController.java
 F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\dashboard\DashboardService.java
 F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\dashboard\dto\DashboardResponse.java

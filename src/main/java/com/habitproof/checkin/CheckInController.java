@@ -3,6 +3,7 @@ package com.habitproof.checkin;
 import com.habitproof.checkin.dto.CheckInResponse;
 import com.habitproof.common.ApiResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -15,7 +16,7 @@ public class CheckInController {
 
     private final CheckInService checkInService;
 
-    @PostMapping("/check-ins")
+    @PostMapping(value = "/check-ins", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ApiResponse<CheckInResponse> createCheckIn(
             @PathVariable Long habitId,
             @RequestParam(value = "file", required = false) MultipartFile file,
