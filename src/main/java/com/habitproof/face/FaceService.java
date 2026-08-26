@@ -60,6 +60,7 @@ public class FaceService {
                     .tenant(tenant)
                     .status(FaceEnrollmentStatus.ENROLLED)
                     .enrolledAt(LocalDateTime.now())
+                    .createdAt(LocalDateTime.now())
                     .build();
         }
 

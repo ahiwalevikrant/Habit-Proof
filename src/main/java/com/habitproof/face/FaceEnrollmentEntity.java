@@ -3,6 +3,7 @@ package com.habitproof.face;
 import com.habitproof.user.UserEntity;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -34,8 +35,21 @@ public class FaceEnrollmentEntity {
     private FaceEnrollmentStatus status;
 
     @Column(name = "enrolled_at", nullable = false)
-    private LocalDateTime enrolledAt;
+    @Builder.Default
+    private LocalDateTime enrolledAt = LocalDateTime.now();
 
+    @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
+    @Builder.Default
     private LocalDateTime createdAt = LocalDateTime.now();
+
+    @PrePersist
+    protected void onCreate() {
+        if (createdAt == null) {
+            createdAt = LocalDateTime.now();
+        }
+        if (enrolledAt == null) {
+            enrolledAt = LocalDateTime.now();
+        }
+    }
 }

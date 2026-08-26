@@ -48,14 +48,14 @@ app:
   jwt:
     # CHANGE THIS to a long random secret before deploying to production!
     secret: "5f4dcc3b5aa765d61d8327deb882cf9935b88f208d9f8be4d02b78d51ca4df7f"
-    expiration-minutes: 120
+    expiration-minutes: 10080
   zepiris:
     base-url: http://localhost:8000
     tenant: habitproof-dev
     timeout-seconds: 30
   face:
     match-threshold: 0.75
-    allow-re-enroll: false
+    allow-re-enroll: true
   storage:
     provider: minio
     endpoint: http://localhost:9002

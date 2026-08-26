@@ -1,6 +1,7 @@
 F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\auth\AuthController.java
 F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\auth\AuthService.java
 F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\auth\dto\AuthResponse.java
+F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\auth\dto\GoogleAuthRequest.java
 F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\auth\dto\LoginRequest.java
 F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\auth\dto\SignupRequest.java
 F:\PortFolio Projects\Habit-proof\habitproof-backend\src\main\java\com\habitproof\auth\JwtAuthFilter.java
