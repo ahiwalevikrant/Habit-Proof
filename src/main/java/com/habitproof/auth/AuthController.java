@@ -29,4 +29,10 @@ public class AuthController {
         AuthResponse response = authService.login(request);
         return ApiResponse.success("Login successful", response);
     }
+
+    @PostMapping("/google")
+    public ApiResponse<AuthResponse> googleAuth(@RequestBody com.habitproof.auth.dto.GoogleAuthRequest request) {
+        AuthResponse response = authService.googleAuth(request);
+        return ApiResponse.success("Google authentication successful", response);
+    }
 }

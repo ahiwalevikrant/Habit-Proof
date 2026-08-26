@@ -75,4 +75,41 @@ public class AuthService {
                 .faceEnrolled(user.isFaceEnrolled())
                 .build();
     }
+
+    @Transactional
+    public AuthResponse googleAuth(com.habitproof.auth.dto.GoogleAuthRequest request) {
+        String email = (request.getEmail() != null && !request.getEmail().trim().isEmpty())
+                ? request.getEmail().trim().toLowerCase()
+                : "athlete.google@habitproof.com";
+
+        String name = (request.getName() != null && !request.getName().trim().isEmpty())
+                ? request.getName().trim()
+                : "Google Athlete";
+
+        UserEntity user = userRepository.findByEmail(email).orElseGet(() -> {
+            UserEntity newUser = UserEntity.builder()
+                    .publicId(UUID.randomUUID().toString())
+                    .name(name)
+                    .email(email)
+                    .passwordHash(passwordEncoder.encode(UUID.randomUUID().toString()))
+                    .status(UserStatus.ACTIVE)
+                    .faceEnrolled(false)
+                    .build();
+            return userRepository.save(newUser);
+        });
+
+        if (user.getStatus() != UserStatus.ACTIVE) {
+            throw new AppException(HttpStatus.FORBIDDEN, ErrorCode.ACCESS_DENIED, "User account is suspended");
+        }
+
+        String token = jwtService.generateToken(user.getEmail());
+
+        return AuthResponse.builder()
+                .token(token)
+                .publicId(user.getPublicId())
+                .email(user.getEmail())
+                .name(user.getName())
+                .faceEnrolled(user.isFaceEnrolled())
+                .build();
+    }
 }

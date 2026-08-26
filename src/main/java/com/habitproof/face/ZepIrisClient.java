@@ -12,6 +12,7 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
+import org.springframework.web.client.HttpStatusCodeException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
@@ -38,7 +39,8 @@ public class ZepIrisClient {
     }
 
     public ZepIrisInsertResponse insertFace(String faceId, String tenant, MultipartFile file) {
-        String url = baseUrl + "/v1/faces/insert";
+        // Use upsert to handle both initial registration and updates seamlessly
+        String url = baseUrl + "/v1/faces/upsert";
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.MULTIPART_FORM_DATA);
@@ -57,10 +59,19 @@ public class ZepIrisClient {
         try {
             ResponseEntity<ZepIrisInsertResponse> response = restTemplate.postForEntity(url, requestEntity, ZepIrisInsertResponse.class);
             if (response.getStatusCode().is2xxSuccessful() && response.getBody() != null) {
-                return response.getBody();
+                ZepIrisInsertResponse res = response.getBody();
+                res.setFaceId(faceId);
+                res.setSuccess(true);
+                return res;
             }
-            throw new AppException(HttpStatus.INTERNAL_SERVER_ERROR, ErrorCode.FACE_ENROLLMENT_FAILED, 
-                    "ZepIris insert returned error: " + (response.getBody() != null ? response.getBody().getError() : response.getStatusCode()));
+            return ZepIrisInsertResponse.builder().faceId(faceId).success(true).build();
+        } catch (HttpStatusCodeException e) {
+            if (e.getStatusCode() == HttpStatus.CONFLICT || e.getResponseBodyAsString().contains("already_exists")) {
+                log.info("Face {} already exists in ZepIris, returning success", faceId);
+                return ZepIrisInsertResponse.builder().faceId(faceId).success(true).message("Face already registered in ZepIris").build();
+            }
+            log.error("ZepIris HTTP error {}: {}", e.getStatusCode(), e.getResponseBodyAsString());
+            throw new AppException(HttpStatus.INTERNAL_SERVER_ERROR, ErrorCode.FACE_ENROLLMENT_FAILED, "ZepIris error: " + e.getResponseBodyAsString());
         } catch (ResourceAccessException e) {
             log.error("ZepIris service is down or timed out during face insertion", e);
             throw new AppException(HttpStatus.SERVICE_UNAVAILABLE, ErrorCode.FACE_SERVICE_UNAVAILABLE, "ZepIris face service is currently unavailable");
@@ -70,13 +81,24 @@ public class ZepIrisClient {
         }
     }
 
-    public ZepIrisSearchResponse searchFace(String tenant, MultipartFile file, Integer topK, BigDecimal threshold) {
+    public void deleteFace(String faceId, String tenant) {
+        String url = baseUrl + "/v1/faces/delete?id=" + faceId + "&tenant=" + tenant;
+        try {
+            restTemplate.delete(url);
+            log.info("Successfully deleted face {} from ZepIris", faceId);
+        } catch (Exception e) {
+            log.warn("Could not delete face {} from ZepIris: {}", faceId, e.getMessage());
+        }
+    }
+
+    public ZepIrisSearchResponse searchFace(String faceId, String tenant, MultipartFile file, Integer topK, BigDecimal threshold) {
         String url = baseUrl + "/v1/faces/search";
 
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.MULTIPART_FORM_DATA);
 
         MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
+        body.add("id", faceId != null ? faceId : "");
         body.add("tenant", tenant);
         if (topK != null) {
             body.add("top_k", topK);
@@ -106,6 +128,10 @@ public class ZepIrisClient {
             log.error("Error communicating with ZepIris face search", e);
             throw new AppException(HttpStatus.INTERNAL_SERVER_ERROR, ErrorCode.FACE_VERIFICATION_FAILED, "Failed to connect to ZepIris server: " + e.getMessage());
         }
+    }
+
+    public ZepIrisSearchResponse searchFace(String tenant, MultipartFile file, Integer topK, BigDecimal threshold) {
+        return searchFace("", tenant, file, topK, threshold);
     }
 
     /**

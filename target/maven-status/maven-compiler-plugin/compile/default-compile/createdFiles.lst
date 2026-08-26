@@ -14,10 +14,12 @@ com\habitproof\timeline\TimelineController.class
 com\habitproof\habit\HabitCategory.class
 com\habitproof\habit\HabitService.class
 com\habitproof\timeline\dto\TimelineResponse$TimelineResponseBuilder.class
+com\habitproof\auth\dto\GoogleAuthRequest$GoogleAuthRequestBuilder.class
 com\habitproof\face\FaceService.class
 com\habitproof\face\ZepIrisClient.class
 com\habitproof\face\dto\FaceStatusResponse$FaceStatusResponseBuilder.class
 com\habitproof\auth\AuthController.class
+com\habitproof\auth\dto\GoogleAuthRequest.class
 com\habitproof\dashboard\dto\TodayHabitSummary$TodayHabitSummaryBuilder.class
 com\habitproof\storage\StorageConfig.class
 com\habitproof\user\UserEntity.class
@@ -45,11 +47,13 @@ com\habitproof\user\dto\UserProfileResponse$UserProfileResponseBuilder.class
 com\habitproof\dashboard\dto\DashboardResponse.class
 com\habitproof\habit\HabitEntity$HabitEntityBuilder.class
 com\habitproof\checkin\CheckInEntity.class
+com\habitproof\face\dto\ZepIrisSearchResponse$SearchResult.class
 com\habitproof\user\UserRepository.class
 com\habitproof\checkin\dto\CheckInResponse.class
 com\habitproof\auth\JwtAuthFilter.class
 com\habitproof\face\dto\ZepIrisSearchResponse.class
 com\habitproof\common\BaseEntity.class
+com\habitproof\common\OpenApiConfig.class
 com\habitproof\dashboard\DashboardController.class
 com\habitproof\face\dto\ZepIrisSearchResponse$ZepIrisSearchResponseBuilder.class
 com\habitproof\habit\dto\CreateHabitRequest.class

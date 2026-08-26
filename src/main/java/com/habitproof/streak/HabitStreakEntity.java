@@ -31,9 +31,11 @@ public class HabitStreakEntity {
     private UserEntity user;
 
     @Column(name = "current_streak", nullable = false)
+    @Builder.Default
     private int currentStreak = 0;
 
     @Column(name = "longest_streak", nullable = false)
+    @Builder.Default
     private int longestStreak = 0;
 
     @Column(name = "last_check_in_date")
@@ -41,5 +43,14 @@ public class HabitStreakEntity {
 
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
-    private LocalDateTime updatedAt;
+    @Builder.Default
+    private LocalDateTime updatedAt = LocalDateTime.now();
+
+    @PrePersist
+    @PreUpdate
+    protected void onUpdate() {
+        if (updatedAt == null) {
+            updatedAt = LocalDateTime.now();
+        }
+    }
 }

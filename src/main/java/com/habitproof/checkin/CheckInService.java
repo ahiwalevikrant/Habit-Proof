@@ -84,8 +84,8 @@ public class CheckInService {
             imageUrl = storageService.getPublicUrl(objectKey);
 
             try {
-                // Call ZepIris face search
-                ZepIrisSearchResponse searchResponse = zepIrisClient.searchFace(tenant, file, 5, matchThreshold);
+                // Call ZepIris face search with user public ID
+                ZepIrisSearchResponse searchResponse = zepIrisClient.searchFace(user.getPublicId(), tenant, file, 5, matchThreshold);
                 
                 // Evaluate quality checks first
                 if (searchResponse.getQualityPassed() != null && !searchResponse.getQualityPassed()) {
